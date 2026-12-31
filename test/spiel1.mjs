@@ -1,0 +1,6 @@
+import { spiel } from './helfer.mjs'; const T = await spiel(process.argv[2] || 'pc'), { tick, shot, klick, ev } = T; const X = f => `[data-a="${f}"]`;
+await tick(3); await shot('titel'); await klick(X('titel:kampagne')); await shot('neu'); await klick(X('neuAuf:1')); await tick(8); await shot('auftrag'); await klick(X('dlg:mission')); await tick(20); await shot('start');
+if (!(await ev(() => spiel.ui.tray))) await klick('#dock ' + X('regal')); await klick(X('cat:rohstoff')); await shot('regal'); await klick(X('baue:holz')); if (!T.touch) await T.p.mouse.move(T.w * .55, T.h * .4); await tick(3); await shot('bauen');
+if (!T.touch) { const q = await ev(() => { const s = spiel.sim, m = spiel.mode; spiel.firstSpot(m); const v = spiel.view; v.frame(.02, 0); const p = v.project(m.x + 1, .5, m.z + 1); return p; }); await T.at(q.x, q.y); } else await klick(X('setzen')); await tick(3);
+T.pruef('Holzfäller steht', await ev(() => spiel.sim.b.some(b => b.t === 'holz' && b.o === 0))); await T.ev(() => spiel.setMode(null)); await klick('#dock ' + X('weg')); await tick(2); await shot('weg'); await ev(() => spiel.setMode(null));
+for (const k of ['uebersicht', 'karte', 'schiffe', 'nachbarn']) { await klick('#dock ' + X('win:' + k)); await tick(2); await shot(k); await klick(X('close')); } await T.ende();

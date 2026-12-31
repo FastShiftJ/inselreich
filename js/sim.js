@@ -83,7 +83,8 @@ class Sim {
   missing(cost, id, mul) {
     const I = this.isl[id], m = []; mul = mul || 1;
     for (const g in cost) { if (g === 'g') { if (this.gold < cost.g * mul) m.push(`${Math.ceil(cost.g * mul - this.gold)} Taler`); } else if (!I.stock || I.stock[g] + 1e-6 < cost[g] * mul) m.push(`${Math.ceil(cost[g] * mul - (I.stock ? I.stock[g] : 0))} ${GOODS[g].name}`); }
-    return m.length ? 'Es fehlen ' + m.join(', ') : null;
+    if (!m.length) return null; const big = I.stock && Object.keys(cost).some(g => g !== 'g' && cost[g] * mul > I.cap);
+    return 'Es fehlen ' + m.join(', ') + (big ? `. Dein Lager fasst nur je ${I.cap}, baue zuerst ein Lagerhaus` : '');
   }
   upMissing(t, I) { // Aufstieg: Baustoffe plus Reserve; der allererste Aufstieg einer Stufe darf an die Reserve
     const up = TIERS[t].up, m = [], first = !this.maxT[t + 1], R = D.RESERVE[this.maxT[3] ? 3 : this.maxT[2] ? 2 : this.maxT[1] ? 1 : 0]; for (const g in up) { const need = up[g] + (first ? 0 : R[g] || 0); if (I.stock[g] < need) m.push(`${Math.ceil(need - I.stock[g])} ${GOODS[g].name}`); }

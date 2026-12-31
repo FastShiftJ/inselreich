@@ -12,7 +12,7 @@ const M = [
   { title: 'Ein neues Zuhause', reward: 400,
     intro: 'Nach langer Fahrt legt dein Schiff an. Zehn Siedler, etwas Holz und viel Hoffnung: Mehr braucht es nicht für einen Anfang. Sorge zuerst für Holz, Fisch und Dächer über dem Kopf.',
     steps: [
-      build('holz', 1, 'Baue einen Holzfäller mit Weg zum Kontor', 'Öffne unten „Rohstoffe“, wähle den Holzfäller und setze ihn an den Waldrand. Wähle dann „Weg“ und ziehe vom Holzfäller bis zum Kontor am Hafen. Der Träger bringt das Holz über den Weg ins Lager.'),
+      build('holz', 1, 'Baue einen Holzfäller mit Weg zum Kontor', 'Tippe unten auf „Bauen“, dann auf „Rohstoffe“, und setze einen Holzfäller an den Waldrand. Wähle danach „Weg“ und ziehe vom Holzfäller bis zum Kontor am Hafen. Der Träger bringt das Holz über den Weg ins Lager.'),
       build('fischer', 1, 'Baue eine Fischerhütte an der Küste', 'Fischerhütten stehen direkt am Wasser. Auch sie brauchen einen Weg zum Kontor. Grün heißt: Hier geht es. Rot heißt: Hier geht es nicht, und daneben steht der Grund.'),
       build('haus', 3, 'Baue 3 Wohnhäuser am Weg', 'Häuser füllen sich von allein, wenn es Fisch gibt und ein Weg zum Kontor führt. Bewohner zahlen Steuern und arbeiten in den Betrieben.'),
       build('markt', 1, 'Baue einen Marktplatz zwischen die Häuser', 'Der Kreis zeigt, welche Häuser der Markt versorgt. Baue ihn so, dass viele Häuser hineinpassen.'),

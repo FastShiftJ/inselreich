@@ -42,7 +42,7 @@ vec3 lit(vec3 a, vec3 n, vec3 wp, float sh, float spec){
   return c+a*uWx.z*.9;
 }
 vec3 fogit(vec3 c, vec3 wp){ float d=distance(uCam,wp); float f=1.-exp(-max(d-uFog.y,0.)*uFog.x); return mix(c,uFogC,clamp(f,0.,1.)); }
-vec3 outc(vec3 c){ c=max(c,0.)*.60; float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,.97); c=max(c,0.); c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); return pow(c,vec3(1./2.2)); }
+vec3 outc(vec3 c){ c=max(c,0.)*.55; float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,.92); c=max(c,0.); c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); return pow(c,vec3(1./2.2)); }
 `;
 
 /* Netze: Materialnummer steckt im Alphakanal der Farbe
@@ -121,7 +121,7 @@ void main(){
   vec3 refl=mix(uFogC,uSky*1.1,.45); col=mix(col,refl,fr);
   vec3 hv=normalize(v+uSun); float sp=pow(max(dot(n,hv),0.),uQ>.5?260.:140.); col+=uSunC*sp*1.7*sh*cl; col+=uSunC*pow(max(dot(n,hv),0.),24.)*.05*cl;
   // Brandung
-  float nz=vn(p*1.7+uTime*.12); float line=sin(dep*13.-uTime*1.25+nz*3.2+sin(p.x*.35+p.y*.27)*1.8); float fo=smoothstep(.62,.95,line)*smoothstep(.62,.12,dep)*smoothstep(.25,.6,vn(p*4.+uTime*.2)); fo=max(fo,smoothstep(.10,.015,dep+(nz-.5)*.10)*.9); float cap=.55*smoothstep(.74,1.02,vn(p*.55+uTime*vec2(.25,.12))*.72+vn(p*2.7)*.28+uWx.x*.13)*smoothstep(1.5,3.,dep)*(1.-far)*.55; fo=max(fo,cap)*inb+cap*(1.-inb);
+  float nz=vn(p*1.7+uTime*.12); float line=sin(dep*13.-uTime*1.25+nz*3.2+sin(p.x*.35+p.y*.27)*1.8); float fo=smoothstep(.62,.95,line)*smoothstep(.62,.12,dep)*smoothstep(.25,.6,vn(p*4.+uTime*.2)); fo=max(fo,smoothstep(.10,.015,dep+(nz-.5)*.10)*.9); float cap=.55*smoothstep(.74,1.02,vn(p*.55+uTime*vec2(.25,.12))*.72+vn(p*2.7)*.28+uWx.x*.13)*smoothstep(1.5,3.,dep)*(1.-far)*.34; fo=max(fo,cap)*inb+cap*(1.-inb);
   col=mix(col,(uSky*.8+uSunC*.55*cl)*.95,clamp(fo,0.,1.)*.85);
   if(uWx.y>.05){ vec2 q=floor(p*3.); float rr=h21(q+floor(uTime*5.+h21(q)*9.)); vec2 qf=fract(p*3.)-.5; col+=uSky*.35*uWx.y*step(.86,rr)*smoothstep(.1,.0,abs(length(qf)-.22))*(1.-smoothstep(20.,60.,dist)); }
   float al=mix(smoothstep(-.02,.34,dep)*.80+.10,1.,smoothstep(.5,2.,dep)); al=max(al,fo*.9); al=mix(al,1.,fr*.6); if(h>.12) al=0.;
@@ -142,7 +142,7 @@ in vec2 vU; in vec4 vC; in vec3 vW; out vec4 o; uniform sampler2D uAt; uniform f
 void main(){ vec4 t=texture(uAt,vU); vec4 c=t*vC; if(c.a<.004) discard; if(uAdd>1.5){ o=vec4(t.rgb*vC.rgb,c.a); } else if(uAdd>.5){ o=vec4(c.rgb*c.a,0.); } else { vec3 k=pow(c.rgb,vec3(2.2))*(uSky*1.1+uSunC*.55+uWx.z); o=vec4(outc(fogit(k,vW)),c.a); } }`],
   rain: [H + U + `uniform vec3 uBox; out float vA; float h1(float n){ return fract(sin(n*91.7)*43758.5); }
 void main(){ float id=float(gl_InstanceID); vec3 r=vec3(h1(id),h1(id+.31),h1(id+.67)); float sp=1.4+r.y*.5; vec3 p=vec3((r.x-.5),fract(r.y-uTime*sp),(r.z-.5)); p.xz=fract(p.xz-uCam.xz/uBox.xz)-.5; vec3 w=vec3(p.x,p.y,p.z)*uBox+vec3(uCam.x,uCam.y-uBox.y*.62,uCam.z); float e=float(gl_VertexID); w+=vec3(uWx.x*.35,1.,uWx.x*.2)*e*uBox.y*.035; vA=e; gl_Position=uVP*vec4(w,1.); }`,
-  H + `in float vA; out vec4 o; uniform float uK; void main(){ o=vec4(.78,.86,.95,uK*(.12+.3*(1.-vA))); }`],
+  H + `in float vA; out vec4 o; uniform float uK; void main(){ o=vec4(.78,.86,.95,uK*(.2+.42*(1.-vA))); }`],
 };
 
 class Engine {

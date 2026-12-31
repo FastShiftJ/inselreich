@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Inselreich</title>
+<meta name="claude:search" content="Inselreich ist ein 3D-Aufbau-Strategiespiel im Browser auf Deutsch. Aus einem Dorf mit zehn Bewohnern wird ein Reich aus vielen Inseln mit Warenketten, Handelsrouten, zwei Nachbarn, Piraten und vier Bewohnerstufen. Es gibt eine Kampagne mit sechs Aufträgen, ein freies Spiel und drei Speicherplätze.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a3226">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="titelbild">
+<canvas id="welt" tabindex="-1" aria-label="Spielwelt in 3D"></canvas>
+<div id="ui">
+  <header id="kopf" aria-label="Statusleiste"></header>
+  <section id="auftrag" aria-label="Auftrag"></section>
+  <div id="wahl" aria-live="assertive"></div>
+  <div id="meldungen" aria-live="polite"></div>
+  <aside id="info" aria-label="Auswahl"></aside>
+  <div id="schild" aria-hidden="true"></div>
+  <div id="mini"><canvas id="minikarte" width="150" height="150" aria-label="Kleine Karte, tippen bewegt die Kamera"></canvas></div>
+  <footer id="fuss">
+    <div id="leiste"></div>
+    <div id="regal"></div>
+    <nav id="dock" aria-label="Werkzeuge"></nav>
+  </footer>
+  <div id="fenster" role="dialog" aria-label="Fenster" tabindex="-1"></div>
+  <div id="dialog" hidden></div>
+  <main id="titel"></main>
+</div>
+<script src="js/data.js"></script>
+<script src="js/world.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/nachbarn.js"></script>
+<script src="js/kampagne.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/modelle.js"></script>
+<script src="js/symbole.js"></script>
+<script src="js/szene.js"></script>
+<script src="js/ton.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
