@@ -303,10 +303,10 @@ class Sim {
   }
 
   /* ---------- Schiffe und Routen ---------- */
-  addShip(type, o, isl, extra) { const k = this.get(this.isl[isl].kontor), n = this.ships.filter(s => s.o === o).length; const s = Object.assign({ id: this.nid++, type, o, name: o ? '' : D.SHIP_NAMES[(this.shipNo = (this.shipNo || 0) + 1, this.shipNo - 1) % D.SHIP_NAMES.length], x: k.hb.x + (n % 3) * 1.4, z: k.hb.z + (n % 2) * 1.6, a: k.r * Math.PI / 2, at: isl, path: null, pi: 0, cargo: {}, st: 'dock', wait: 0, armed: 0, v: 0 }, extra); this.ships.push(s); return s; }
+  addShip(type, o, isl, extra) { const k = this.get(this.isl[isl].kontor), n = this.ships.filter(s => s.o === o).length; const s = Object.assign({ id: this.nid++, type, o, name: o ? '' : D.SHIP_NAMES[(this.shipNo = (this.shipNo || 0) + 1, this.shipNo - 1) % D.SHIP_NAMES.length], x: k.hb.x, z: k.hb.z, a: k.r * Math.PI / 2, at: isl, path: null, pi: 0, cargo: {}, st: 'dock', wait: 0, armed: 0, v: 0 }, extra); this.ships.push(s); return s; }
   load(s) { let n = 0; for (const g in s.cargo) n += s.cargo[g]; return n; }
   sail(s, x, z, to) { s.path = W.seaPath(this.w, { x: s.x, z: s.z }, { x, z }); s.pi = 1; s.st = 'sail'; s.to = to; s.at = null; }
-  sailIsl(s, i) { const k = this.get(this.isl[i].kontor); if (s.at === i && s.st === 'dock') return true; const j = s.id % 5; const dv = W.DIRV[(k.r + 1) % 4]; this.sail(s, k.hb.x + dv[0] * (j - 2) * .9, k.hb.z + dv[1] * (j - 2) * .9, i); return false; }
+  sailIsl(s, i) { const k = this.get(this.isl[i].kontor); if (s.at === i && s.st === 'dock') return true; const j = this.ships.filter(q => q.o === 0).indexOf(s) % 5, dv = W.DIRV[(k.r + 1) % 4], du = W.DIRV[k.r], l = [0, 1, -1, 2, -2][j] * 2.3, q = Math.abs(l) * .35; let x = k.hb.x + dv[0] * l + du[0] * q, z = k.hb.z + dv[1] * l + du[1] * q; if (W.heightAt(this.w, x, z) > -.7) { x = k.hb.x + du[0] * j * .8; z = k.hb.z + du[1] * j * .8; } this.sail(s, x, z, i); return false; }
   moveShip(s, dt) {
     if (s.st === 'sail') {
       const d = SHIPS[s.type] || SHIPS.kogge; let sp = (s.speed || d.speed) * (this.weather.k === 'sturm' ? .55 : 1); s.v += (sp - s.v) * Math.min(1, dt); let mv = s.v * dt; s.dist = (s.dist || 0) + mv;

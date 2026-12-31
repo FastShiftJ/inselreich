@@ -146,14 +146,14 @@ function coastSide(w, x, z, s) {
   let best = -1, bn = 0;
   for (let r = 0; r < 4; r++) {
     let n = 0;
-    for (let i = 0; i < s; i++) for (let o = 1; o <= 3; o++) {
+    for (let i = 0; i < s; i++) for (let o = 1; o <= 2; o++) {
       const [tx, tz] = r === 0 ? [x + i, z + s - 1 + o] : r === 1 ? [x + s - 1 + o, z + i] : r === 2 ? [x + i, z - o] : [x - o, z + i];
       if (tx < 0 || tz < 0 || tx >= w.N || tz >= w.N) continue;
-      if (w.type[tz * w.N + tx] === 0) n += o === 1 ? .7 : 1;
+      if (w.type[tz * w.N + tx] === 0) n += o === 1 ? .6 : 1;
     }
     if (n > bn) { bn = n; best = r; }
   }
-  return bn >= s * 1.5 ? { r: best, n: bn } : null;
+  return bn >= s * .95 ? { r: best, n: bn } : null;
 }
 const DIRV = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 function harbor(w, x, z, s, r) { // erster schiffbarer Punkt vor der Küste

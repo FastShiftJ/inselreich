@@ -150,8 +150,8 @@ P.save = function () {
   let tr = ''; for (const I of this.w.islands) for (const k of I.tiles) tr += String.fromCharCode(35 + (this.w.tree[k] >> 1));  // 35..85, frei von " und \
   const keep = ['seed', 'diff', 'mode', 'time', 'gold', 'nid', 'maxT', 'unlocked', 'weather', 'effects', 'nextEvent', 'nextPirate', 'crown', 'hist', 'stats', 'produced', 'trade', 'won', 'ai', 'contracts', 'offers', 'shipNo', 'routes'];
   const o = { v: 1 }; for (const k of keep) o[k] = this[k]; o.rs = this.R.state(); o.tr = tr;
-  o.b = this.b.map(b => { const q = {}; for (const k in b) { if (['car', 'miss', 'con', 'te', 'well', 'hb', 'paid', 'wait', 'util', 'eff', 'upw'].includes(k)) continue; let v = b[k]; if (typeof v === 'number') v = Math.round(v * 1000) / 1000; if (v === 0 && ['pause', 'lock', 'ok', 'fire', 'fight', 'spr', 'ruin', 'prog'].includes(k)) continue; q[k] = v; } if (b.car && b.car.g) { q.inb = Object.assign({}, b.inb); if (b.car.g === B[b.t].out) q.out = b.out + b.car.n; else q.inb[b.car.g] += b.car.n; if (b.car.g2) q.inb[b.car.g2] += b.car.n2; } return q; });
-  o.ships = this.ships.map(s => Object.assign({}, s)); o.pirate = this.pirate;
+  o.b = this.b.map(b => { const q = {}; for (const k in b) { if (k[0] === '_' || ['car', 'miss', 'con', 'te', 'well', 'hb', 'paid', 'wait', 'util', 'eff', 'upw'].includes(k)) continue; let v = b[k]; if (typeof v === 'number') v = Math.round(v * 1000) / 1000; if (v === 0 && ['pause', 'lock', 'ok', 'fire', 'fight', 'spr', 'ruin', 'prog'].includes(k)) continue; q[k] = v; } if (b.car && b.car.g) { q.inb = Object.assign({}, b.inb); if (b.car.g === B[b.t].out) q.out = b.out + b.car.n; else q.inb[b.car.g] += b.car.n; if (b.car.g2) q.inb[b.car.g2] += b.car.n2; } return q; });
+  o.ships = this.ships.map(s => { const q = Object.assign({}, s); for (const k in q) if (k[0] === '_') delete q[k]; return q; }); o.pirate = this.pirate;
   o.isl = this.isl.map(I => ({ o: I.o, stock: I.stock, settlers: I.settlers, up: I.up, name: I.name, sup: I.sup, ring: I.ring, roads: [...I.roads] }));
   o.camp = this.camp ? this.camp.save() : null; o.pop = Math.round(this.popTotal()); return o;
 };
